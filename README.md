@@ -2,7 +2,7 @@
 
 How I build and maintain software with AI agents.
 
-[Language policy](development/language.md)
+[Where engineering knowledge belongs](scope.md) · [Language policy](development/language.md)
 
 ## Contents
 

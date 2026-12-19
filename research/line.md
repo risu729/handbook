@@ -1,0 +1,44 @@
+# Reading personal LINE conversations without a browser
+
+December 18, 2026 JST. Source review and design for a future repository. No personal account was connected, no message was inspected and no receipt behavior was tested live. Recheck platform rules and current client versions before enrollment.
+
+## What counts as reading?
+
+A receiver can acknowledge transport delivery, ingest an event about another participant reading, or send a new read receipt. Only the last operation changes the sender's read indication on our behalf. Check each code path, including sending a message after reading. A local index can search what it already holds even if the upstream server cannot return older end-to-end encrypted history.
+
+| Candidate | Capability and trade-off at review |
+| --- | --- |
+| [LineBridge](https://github.com/ryantsai/LineBridge) | Initial candidate for room-specific read grants. Its message read, archive polling and search paths and explicit refresh were described as receipt-free. The default setup also granted send. Review grants and retention individually. |
+| [Yomi](https://github.com/RikaiDev/yomi) | Unread digest and separate [mark-read operation](https://github.com/RikaiDev/yomi/blob/687f8d91f487e830241f391a7239fd277c8d918d/src/mcp/handlers/conversations.ts#L391). The [send implementation](https://github.com/RikaiDev/yomi/blob/687f8d91f487e830241f391a7239fd277c8d918d/src/mcp/handlers/send.ts#L65-L80) also invoked read handling. Broad indexing and local daemon. |
+| [vyline](https://github.com/nezumi0627/vyline) | Bun service, stdio and authenticated Streamable HTTP. Account-level read scope. Receipt behavior unverified. |
+| [chatmux](https://github.com/echoedinvoker/chatmux) | Streamable HTTP with Bun and a Node child process. iPad slot, local JSONL and SQLite archive, send tools. An unimplemented incoming receipt event proves little about outgoing receipts. |
+| [line-bridge-mcp](https://github.com/nikkei225gp/line-bridge-mcp) and [line-mcp-server](https://github.com/stickerdaniel/line-mcp-server) | Separate projects. The first provides local stdio for personal chats and OpenChat. The second uses a Node daemon and local search with additional send capability. |
+| [LINEJS](https://github.com/evex-dev/linejs) | Library used by several candidates. The bundled [CLI](https://github.com/evex-dev/linejs/blob/cli-v0.1.6/packages/cli/README.md) exposes broader operations than the intended reader. Shared dependencies limit independence of comparisons. |
+| [lineMCP](https://github.com/namiyama814/lineMCP) | Worker and Durable Object reference using GitHub OAuth. Holds login credentials in Worker secrets and supports sending. |
+| [agent-line](https://github.com/agent-messenger/agent-messenger), [desktop automation](https://github.com/dtwang/line-desktop-mcp), [OkLine](https://github.com/NiceDayZc/OkLine) | CLI, desktop GUI automation and Chrome-based protocol respectively. An existing GUI login can avoid an extra device but opening the conversation may mark it read. |
+
+## Device coexistence
+
+The [official secondary-device guide](https://guide.line.me/ja/signup/android-secondary.html) distinguishes device categories. The target setup keeps an Android primary and an existing Windows PC login. A second desktop client could compete with that PC. An Android secondary or iPad slot needs its own check. An [upstream coexistence report](https://github.com/RikaiDev/yomi/releases/tag/v0.7.20) is not a guarantee for another client or account. Avoid simultaneous candidate enrollments during comparison.
+
+## Selected design, still unimplemented
+
+The initial room-grant proposal gave way to one persistent LINEJS receiver with account-level access and a separate archive. Keep one live session owner on a persistent host. The [listener](https://github.com/evex-dev/linejs/blob/cli-v0.1.6/packages/linejs/base/polling/mod.ts#L197-L219) uses a long-lived HTTP/2 connection. Test reconnect and missed events separately. Do not assume replay of every event during downtime.
+
+1. Persist normalized events to an encrypted local outbox before forwarding over authenticated HTTPS. Keep session material on the receiver. Reuse the event ID on retry and discard the queued copy only after durable acknowledgement.
+2. Let a Worker serve archive reads without the receiver. Keep ingest authorization separate. Private object storage can hold encrypted bodies. A database can hold chat and date indexes. A full-text index reveals content-derived information even when the original body is encrypted. Decide its acceptable scope before indexing.
+3. Make the index rebuildable from stored events. Track edits separately from delivery duplicates. A failed write across two storage services cannot be treated as an atomic transaction. Avoid a live SQLite database on an object-backed mount.
+4. After persistence, send only event ID, kind and time through a signed notification outbox. Suppress backfill notifications. See [the notification pattern](https://github.com/risu729/fumi/blob/main/docs/adr/0003-signed-notification-webhooks.md).
+5. Start with read and search. Receipt and send operations would require separate authorization. Use stable operation IDs and reconcile an uncertain send before retrying. A private request path suits interactive work and a [pull consumer](https://developers.cloudflare.com/queues/configuration/pull-consumers/) suits deferred work.
+
+## Tests before adoption
+
+Use consenting participants or test accounts in one direct conversation and one group. Keep other clients from opening the test conversation. Check sender receipt and primary-device unread state after passive delivery, stored search and explicit refresh separately. Test concurrent PC login, old encrypted messages, missing attachments, interrupted ingestion, a repeated event, an edit and a notification retry. Include Japanese substrings and emoji in synthetic search cases. Measure which old messages can be recovered and clearly label the archive start date. No promise of complete pre-enrollment history follows from successful live delivery.
+
+### Failure cases to retain in the implementation
+
+The [LINEJS request sequence](https://github.com/evex-dev/linejs/blob/cli-v0.1.6/packages/linejs/base/core/mod.ts#L218-L243) belongs to the instance. Two instances sharing a login could allocate colliding requests. Stop the prior owner and restore from its checkpoint before resuming. An in-memory webhook subscription without replay on restart cannot stand in for a durable inbox. Test missing intervals and confirm phone notifications still behave as expected.
+
+The archive should support per-chat retrieval and date and text search after registration. A text export is a possible one-time import with different metadata and coverage. A Messaging API bot sees conversations in its own scope. It cannot substitute for a personal account archive. Unofficial clients may stop working after service changes. Review upstream changes against the [LineBridge revision studied](https://github.com/ryantsai/LineBridge/tree/e883c16e0f2fc0c87383a1c7ca03b54a07ccb71a).
+
+Once a receiver decrypts a message, storing it, indexing it and returning it to an AI service create separate disclosure boundaries. Limit responses to the requested conversation and time range. Test indexing with synthetic material first and keep message text out of routine notifications.

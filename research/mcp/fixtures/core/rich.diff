@@ -1,0 +1,209 @@
+--- inspector.py
++++ inspector.py
+@@ -1,5 +1,9 @@
+ import argparse
++import base64
++import hashlib
+ import json
++import struct
++import zlib
+ import threading
+ import time
+ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+@@ -13,6 +17,7 @@
+ CAP = {
+     "resources": {"subscribe": True, "listChanged": True},
+     "tools": {"listChanged": True},
++    "prompts": {"listChanged": True},
+ }
+ WAIT_TOOL = {
+     "name": "local_wait",
+@@ -24,7 +29,66 @@
+     },
+     "annotations": {"readOnlyHint": True},
+ }
++
++
++def png_chunk(kind, payload):
++    chunk = kind + payload
++    return (
++        struct.pack(">I", len(payload)) + chunk + struct.pack(">I", zlib.crc32(chunk))
++    )
++
++
++PNG = base64.b64encode(
++    bytes.fromhex("89504e470d0a1a0a")
++    + png_chunk(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 6, 0, 0, 0))
++    + png_chunk(b"IDAT", zlib.compress(bytes.fromhex("000090ffff")))
++    + png_chunk(b"IEND", b"")
++).decode()
++LINK_BODY = "SYNTHETIC_LINK_BYTES_V1"
++EMBED_BODY = "SYNTHETIC_EMBED_BYTES_V1"
++LINK_URI = "core://mcp-local/rich-link"
++EMBED_URI = "core://mcp-local/rich-embed"
++PROMPTS = [
++    {
++        "name": "mixed_roles",
++        "title": "Mixed Roles Toy",
++        "description": "Fixed inert four-message prompt",
++        "arguments": [
++            {
++                "name": "variant",
++                "description": "Use fixed toy variant",
++                "required": True,
++            }
++        ],
++    },
++]
++RICH = {
++    "name": "rich_core_control",
++    "title": "Rich Core Fixture Title",
++    "description": "Safe toy metadata and content",
++    "icons": [
++        {
++            "src": "data:image/png;base64," + PNG,
++            "mimeType": "image/png",
++            "sizes": ["1x1"],
++        }
++    ],
++    "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
++    "outputSchema": {
++        "type": "object",
++        "properties": {"value": {"type": "integer"}},
++        "required": ["value"],
++    },
++    "annotations": {
++        "title": "Rich Core Annotation Title",
++        "readOnlyHint": True,
++        "destructiveHint": False,
++        "idempotentHint": True,
++        "openWorldHint": False,
++    },
++}
+ TOOLS = [
++    RICH,
+     {
+         "name": "local_revise",
+         "description": "Advance a toy loopback resource revision once",
+@@ -166,7 +230,11 @@
+         )
+         if modern and (wire != NEW or body != NEW or not method_match):
+             return self.error(ident, -32020, "Synthetic metadata mismatch")
+-        if modern and method in ("tools/call", "resources/read") and not name_match:
++        if (
++            modern
++            and method in ("tools/call", "resources/read", "prompts/get")
++            and not name_match
++        ):
+             return self.error(ident, -32020, "Synthetic routing-name mismatch")
+         answer = lambda r: self.emit(
+             200,
+@@ -176,7 +244,13 @@
+                     **(
+                         {"ttlMs": 0, "cacheScope": "public"}
+                         if modern
+-                        and method in ("tools/list", "resources/list", "resources/read")
++                        and method
++                        in (
++                            "tools/list",
++                            "resources/list",
++                            "resources/read",
++                            "prompts/list",
++                        )
+                         else {}
+                     ),
+                     **r,
+@@ -209,8 +283,52 @@
+                     )
+                     log("legacy_cancelled", ticks=RUNS[key]["ticks"])
+             return self.emit(202)
++        if method == "prompts/list":
++            log("issued_prompt_list", count=len(PROMPTS))
++            return answer({"prompts": PROMPTS})
++        if method == "prompts/get":
++            args = p.get("arguments", {})
++            var = args.get("variant")
++            if name != "mixed_roles" or var not in ("toy", "malformed"):
++                log("rejected_prompt_args", variant="other")
++                return self.error(
++                    ident, -32602, "Expected a fixed synthetic prompt variant"
++                )
++            roles = ["user", "assistant", "user", "assistant"]
++            if var == "malformed":
++                roles[2] = "developer"
++            msgs = [
++                {
++                    "role": r,
++                    "content": {
++                        "type": "text",
++                        "text": f"SYNTHETIC_ROLE_{k + 1}_{r.upper()}_V1",
++                    },
++                }
++                for k, r in enumerate(roles)
++            ]
++            log("issued_prompt", roles=roles, count=len(msgs), variant=var)
++            return answer(
++                {"description": "Fixed inert synthetic role witness", "messages": msgs}
++            )
+         if method == "tools/list":
++            log(
++                "issued_tools_annotations",
++                rich_title=RICH["title"],
++                annotation_title=RICH["annotations"]["title"],
++                icon_mime=RICH["icons"][0]["mimeType"],
++            )
+             return answer({"tools": TOOLS})
++        if method == "resources/read" and name in (LINK_URI, EMBED_URI):
++            marker = LINK_BODY if name == LINK_URI else EMBED_BODY
++            log(
++                "issued_rich_resource_read",
++                kind="linked" if name == LINK_URI else "embedded",
++                sha256=hashlib.sha256(marker.encode()).hexdigest(),
++            )
++            return answer(
++                {"contents": [{"uri": name, "mimeType": "text/plain", "text": marker}]}
++            )
+         if method == "resources/list":
+             return answer(
+                 {
+@@ -273,6 +391,40 @@
+         if method != "tools/call":
+             return self.error(ident, -32601, "No such synthetic method", 404)
+         args = p.get("arguments", {})
++        if name == "rich_core_control":
++            contents = [
++                {"type": "text", "text": "SYNTHETIC_RICH_TOOL_CONTROL"},
++                {"type": "image", "mimeType": "image/png", "data": PNG},
++                {
++                    "type": "resource_link",
++                    "uri": LINK_URI,
++                    "name": "rich-link",
++                    "title": "Rich Resource Link Title",
++                    "mimeType": "text/plain",
++                    "description": "Inert link to explicit read",
++                },
++                {
++                    "type": "resource",
++                    "resource": {
++                        "uri": EMBED_URI,
++                        "mimeType": "text/plain",
++                        "text": EMBED_BODY,
++                    },
++                },
++            ]
++            log(
++                "issued_rich_result",
++                types=[x["type"] for x in contents],
++                image_sha256=hashlib.sha256(base64.b64decode(PNG)).hexdigest(),
++                embedded_sha256=hashlib.sha256(EMBED_BODY.encode()).hexdigest(),
++            )
++            return answer(
++                {
++                    "content": contents,
++                    "structuredContent": {"value": 42},
++                    "isError": False,
++                }
++            )
+         if name == "local_control":
+             return answer(data({"marker": "TOY_CORE_CONTROL", "value": 42}, modern))
+         if name == "local_revise":
