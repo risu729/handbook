@@ -2,6 +2,8 @@
 
 How I build and maintain software with AI agents.
 
+[Language policy](development/language.md)
+
 ## Contents
 
 - [Development](development/) · [Continuous integration](development/ci/) · [Security](development/security/)
