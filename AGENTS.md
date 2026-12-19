@@ -9,5 +9,6 @@
 - Link to the owning linter or configuration for rules it enforces. Keep the
   rationale alongside the check and avoid duplicating it here.
 - Publish only material suitable for a public repository. Use synthetic examples
-  and omit private links, credentials, personal data, and internal logs.
+  and omit credentials, personal data, and internal logs. Follow the
+  [repository linking policy](development/links.md) for private repositories.
 - Update the relevant index when adding a page and check relative links.
