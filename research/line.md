@@ -21,6 +21,14 @@ A receiver can acknowledge transport delivery, ingest an event about another par
 
 The [official secondary-device guide](https://guide.line.me/ja/signup/android-secondary.html) distinguishes device categories. The target setup keeps an Android primary and an existing Windows PC login. A second desktop client could compete with that PC. An Android secondary or iPad slot needs its own check. An [upstream coexistence report](https://github.com/RikaiDev/yomi/releases/tag/v0.7.20) is not a guarantee for another client or account. Avoid simultaneous candidate enrollments during comparison.
 
+The [LineBridge account schema](https://github.com/ryantsai/LineBridge/blob/e883c16e0f2fc0c87383a1c7ca03b54a07ccb71a/server/hub.mjs#L17) defaulted to `IOSIPAD` and accepted `ANDROIDSECONDARY` and `DESKTOPWIN`. The last choice would compete with the official Windows client for the PC slot. Verify the actual primary device before assuming the Android secondary slot is available.
+
+At that revision the [MCP definitions](https://github.com/ryantsai/LineBridge/blob/e883c16e0f2fc0c87383a1c7ca03b54a07ccb71a/server/mcp.mjs#L19-L24) describe `line_read_messages`, `line_poll_events` and `line_search_messages` as leaving receipts alone. The [CLI](https://github.com/ryantsai/LineBridge/blob/e883c16e0f2fc0c87383a1c7ca03b54a07ccb71a/CLI.md#L250-L256) makes a similar claim for `refresh`. Test local archive queries and a network refresh separately. Neither path establishes availability of older messages or attachments.
+
+## Where the receiver can run
+
+An unchanged Node daemon needs a runtime and storage with the semantics it uses. Workers documents `node:sqlite` and `node:child_process` as [non-functional stubs](https://developers.cloudflare.com/workers/runtime-apis/nodejs/#non-functional-stub-modules). A successful import can therefore hide a runtime failure. The [writable temporary filesystem](https://developers.cloudflare.com/workers/runtime-apis/nodejs/fs/) lasts for one request. A [Container disk](https://developers.cloudflare.com/containers/faq/#is-disk-persistent-what-happens-to-my-disk-when-my-container-sleeps) is ephemeral by default. A snapshot restores one point in time and omits later acknowledgements. Verify recovery of the session, archive and pending outbox before moving the receiver. An object store mounted through FUSE would need separate proof of SQLite locking and durability.
+
 ## Selected design, still unimplemented
 
 The initial room-grant proposal gave way to one persistent LINEJS receiver with account-level access and a separate archive. Keep one live session owner on a persistent host. The [listener](https://github.com/evex-dev/linejs/blob/cli-v0.1.6/packages/linejs/base/polling/mod.ts#L197-L219) uses a long-lived HTTP/2 connection. Test reconnect and missed events separately. Do not assume replay of every event during downtime.

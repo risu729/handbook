@@ -2,7 +2,7 @@
 
 ## Why mise still lists npm first for oxfmt
 
-[Standalone releases](https://github.com/oxc-project/oxc/pull/26876) started at oxfmt 0.70.0 with separate `oxfmt_v` tags. [Aqua updated its recipe](https://github.com/aquaproj/aqua-registry/pull/62548). The earlier [mise proposal](https://github.com/jdx/mise/pull/11659) closed. [PR 15092](https://github.com/jdx/mise/pull/15092) deliberately retained npm as the first choice while adding Aqua second. The npm package includes the Prettier-backed path. Astro became native in [0.83.0](https://github.com/oxc-project/oxc/releases/tag/oxfmt_v0.83.0).
+The [request for a separate distribution](https://github.com/oxc-project/oxc/issues/25965) led to a change in release packaging. [Standalone releases](https://github.com/oxc-project/oxc/pull/26876) started at oxfmt 0.70.0 with separate `oxfmt_v` tags. [Aqua updated its recipe](https://github.com/aquaproj/aqua-registry/pull/62548). The earlier [mise proposal](https://github.com/jdx/mise/pull/11659) closed. [PR 15092](https://github.com/jdx/mise/pull/15092) deliberately retained npm as the first choice while adding Aqua second. The npm package includes the Prettier-backed path. Astro became native in [0.83.0](https://github.com/oxc-project/oxc/releases/tag/oxfmt_v0.83.0).
 
 On 2026-12-20 JST, Windows x64 mise 2026.12.6 returned `npm:oxfmt aqua:oxc-project/oxc/oxfmt` for `mise registry oxfmt`. The December 16 WSL run on mise 2026.12.10 returned the same order. The [upstream entry](https://github.com/jdx/mise/blob/main/registry/oxfmt.toml) agreed.
 
