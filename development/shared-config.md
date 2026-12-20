@@ -2,6 +2,8 @@
 
 Repos owns the rollout and the daily review of shared tooling across consumers. See [repository ownership](../agents/repository-ownership.md) for the boundary with project-specific dependencies.
 
+Before extending a shared configuration, read the owning repository's usage and contribution guidance, including for configurations maintained by the same owner. Check the source and tests at the pinned version for behavior the consumer relies on. For example, consult [the Renovate extension guide](https://github.com/risu729/renovate-config#extending-the-preset) and [hk-config's check selection](https://github.com/risu729/hk-config#groups) when adding dependency updates.
+
 Count a non-archived repository when it pins the shared component in configuration. A mention in documentation is only a lead.
 
 | Component | Evidence |
