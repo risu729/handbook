@@ -1,0 +1,34 @@
+# Starting a repository
+
+## Decide who will maintain it
+
+Agree on a primary maintainer for features, bugs, releases and project-specific dependencies before setting up automation. Decide where future work will be planned and which decisions a new session will need.
+
+- **Independent product or service.** Propose a dedicated Claude Project when the work has its own backlog, design decisions and continuing operations. Get approval before creating it. An equivalent assigned workflow can also carry this responsibility.
+- **Component of an existing system.** Use the existing maintainer when changes need to be planned and tested together. For example, infra maintains both the patched GitHub provider and the infrastructure that consumes its builds.
+- **Small project or shared development configuration.** Use Repos when its existing review and development routine covers the work. Revisit the assignment if the project acquires an independent backlog.
+
+A research topic can stay in the handbook until development starts. If the new repository is public, [move its specific research, fixtures, scripts and tests](../scope.md) with the implementation. Preserve findings that still apply across projects. Keep private operating details with their owner.
+
+## Create and register the repository
+
+1. Confirm the proposed English name and visibility with the owner before creation. Keep service and company names out of new repository names and other public identifiers such as Worker names and domains.
+2. After approval, create the repository in the [GitHub UI](https://github.com/risu729/infra/blob/main/docs/adr/0004-github-repositories.md#scope). Verify its numeric ID and follow the [repository lifecycle procedure](https://github.com/risu729/infra/blob/main/docs/github-adoption.md#repository-lifecycle) to import its current settings and child resources. Verify the import before changing policy.
+3. Add the primary maintainer to the [assignment table](../agents/repository-ownership.md#assignments). Distinguish intended responsibility from access and actual schedule coverage.
+
+## Set up development checks
+
+Follow the [language policy](language.md) and select the applicable [shared configuration](shared-config.md). Start with the [repository and dependency checks](https://github.com/risu729/hk-config/blob/main/docs/adr/0007-check-repository-conventions.md). [Pin tools with mise and verify their Renovate updates](../tools/mise.md).
+
+For every language, choose a formatter and the strictest practical lint rules from the first change. Try the tools on representative code, including generated files and fixtures. Verify that a bad example fails, fixes are repeatable and a clean check leaves the tree unchanged. Fix the cause of a warning before considering a narrow, documented exception.
+
+Use the [hk-config catalog and override policy](https://github.com/risu729/hk-config#repo-specific-overrides). Pick an existing shared step when available. For a missing step, use an unchanged hk builtin directly, including when the tool's own configuration can enforce stricter rules. Contribute reusable changes or missing checks to hk-config even for the first consumer. Pin the release in the consumer. Keep project-specific preparation, such as reconstructing a patched upstream tree, in that repository.
+
+Run the checks locally and on a PR. Verify the [workflow and required checks](ci/workflows.md) against the jobs GitHub actually reports on the PR head.
+
+## Verify the handoff
+
+1. Connect the repository to the primary maintainer and include it in the existing or approved new [daily review](../agents/scheduled-tasks.md). Include Repos for shared development tooling and configuration rollouts even when another project owns the repository.
+2. Read back the connected repositories, project instructions and enabled schedule, including its actual targets and time zone. Check access to PRs, diffs and checks. Preserve repository-specific merge and release restrictions.
+3. Apply the [ownership rule](../agents/repository-ownership.md#who-acts-on-a-change) to a shared tool update and a project-specific update. Each should have one responsible reviewer. Transfer outstanding work and remove obsolete assignments.
+4. Verify the first scheduled run actually inspected this repository. Distinguish an empty queue from missing access or a skipped target. Resolve gaps or duplicates before considering setup complete.
