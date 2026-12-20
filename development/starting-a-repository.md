@@ -26,6 +26,8 @@ For every language, choose a formatter and the strictest practical lint rules fr
 
 Use the [hk-config catalog and override policy](https://github.com/risu729/hk-config#repo-specific-overrides). Pick an existing shared step when available. Use an uncatalogued hk builtin directly when it fits. If CLI flags cover all required rules, share the flags in hk-config and skip creating a configuration file. Contribute reusable changes or missing checks there even for the first consumer. Pin the release in the consumer. Keep project-specific preparation, such as reconstructing a patched upstream tree, in that repository.
 
+For public projects using mise, add the [optional tool audit](security/mise.md) with the first project tools.
+
 Run the checks locally and on a PR. Verify the [workflow and required checks](ci/workflows.md) against the jobs GitHub actually reports on the PR head.
 
 ## Verify the handoff

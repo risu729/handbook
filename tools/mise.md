@@ -1,5 +1,7 @@
 # Installing tools with mise
 
+When adding or updating tools, [review the audit warnings and code scanning alerts](../development/security/mise.md).
+
 Start with the registry shorthand. Pin an exact version when adding a tool. Check the [Renovate update procedure](https://github.com/risu729/renovate-config#verifying-a-mise-tool-pin) for version spelling, lookup, proposed edits and lockfile coverage before considering the installation complete.
 
 ## When to choose an explicit backend
