@@ -1,5 +1,9 @@
 # Browsers
 
+- [Lustret design review and acceptance criteria](lustret.md)
+- [Managed browser login and automatic delivery](lustret-pateat.md)
+- [File transfer, upstream support and egress policy](lustret-files.md)
+- [Same-name Blob downloads and cookie deletion scope](local-controls.md)
 - [Browser control, execution contexts and transport timings](runtime.md)
 - [Chrome startup, shutdown, sandbox and sizing](persistence.md)
 - [Snapshots, R2 archives and chain behavior](storage.md)
