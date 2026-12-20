@@ -16,6 +16,8 @@ A research topic can stay in the handbook until development starts. If the new r
 2. After approval, create the repository in the [GitHub UI](https://github.com/risu729/infra/blob/main/docs/adr/0004-github-repositories.md#scope). Verify its numeric ID and follow the [repository lifecycle procedure](https://github.com/risu729/infra/blob/main/docs/github-adoption.md#repository-lifecycle) to import its current settings and child resources. Verify the import before changing policy.
 3. Add the primary maintainer to the [assignment table](../agents/repository-ownership.md#assignments). Distinguish intended responsibility from access and actual schedule coverage.
 
+For a public repository, apply the [licensing policy](licensing.md) when choosing dependencies and adding the first source files. Include the applicable license text and explain any exceptions.
+
 ## Set up development checks
 
 Plan [Git ignores and temporary files](ignores.md) for a clean clone. Follow the [language policy](language.md) and select the applicable [shared configuration](shared-config.md). Start with the [repository and dependency checks](https://github.com/risu729/hk-config/blob/main/docs/adr/0007-check-repository-conventions.md). [Pin tools with mise and verify their Renovate updates](../tools/mise.md).
