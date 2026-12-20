@@ -1,6 +1,7 @@
 # Working on the handbook
 
 - Repos maintains this handbook. See [repository ownership](agents/repository-ownership.md) for daily reviews and shared configuration changes.
+- Follow [Git ignores and temporary files](development/ignores.md) for scratch work.
 - Read the [language policy](development/language.md). Write in English here.
 - Keep current guidance in `development/`, product-specific features and
   workarounds in `tools/`, and cross-tool operating practices in `agents/`.
