@@ -25,9 +25,13 @@ are useful checklists. Copy only entries that apply.
 Keep an exclusion when you can point to a current command that creates the
 file, a supported workflow that uses it, or a specific risk the rule prevents.
 A release job may generate a file that is absent from a fresh clone. A local
-credential may be supplied by hand. Check tests for supported environments,
-too. For example, a repository may need to keep its own records visible
-when a user ignores log directories globally.
+credential may be supplied by hand.
+
+If removing a rule breaks a test, check which environment the test recreates
+and whether the project still supports it. If the test sets up a personal
+ignore pattern that has since been retired, remove that setup along with
+the exception. Keep the test isolated from the user's Git settings and
+verify that the intended files can still be added.
 
 When a workflow changes, review its old paths in the same change. Remove rules
 that no longer serve a purpose, including exceptions that no longer match.
