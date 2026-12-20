@@ -18,22 +18,23 @@ For an unlisted repository, establish who owns it before assigning recurring wor
 
 ## Who acts on a change?
 
-Assign each update to one reviewer by the role of the dependency. Check the changed files and actual use. The same package can serve different purposes in different repositories.
+Start with what the dependency does in the consuming repository. Read the diff and trace where the changed version is used. Ask **what must be understood to diagnose a failure and choose a safe fix?**
 
-| Change | Daily reviewer | Scope |
-| --- | --- | --- |
-| Shared development tools such as linters, formatters, hk and mise itself | Repos | All affected repositories, including those maintained by another project |
-| Shared presets, configuration and the shared deployment action | Repos | The shared component and [rollout to its consumers](../development/shared-config.md) |
-| Other dependencies, including runtimes, application libraries and project-specific build dependencies | Primary maintainer in the table above | Each maintainer's own repositories |
+**Repos owns the shared development workflow.** Assign an update to Repos when its purpose is to provide or enforce a common way of working across repositories and the central question is how that shared behavior changed. A useful test is whether the same diagnosis and migration instructions would apply to another consumer following the same convention. This includes the [rollout of shared configuration](../development/shared-config.md). Differences in flags or file types still require verification in each consumer.
+
+**The primary maintainer owns everything else.** Keep an update with the project when safety depends on how its code runs, how dependencies resolve, what it builds or what it ships. This applies even to a widely used dependency pinned to the same version everywhere. A development-only dependency can also require project-specific judgment.
+
+Use this rule before a failure occurs. Package names, pin locations, how many repositories use the dependency and identical error messages are insufficient to assign responsibility. When use is unclear, the primary maintainer traces the first affected command and hands off a shared issue with a reproducer. Keep one reviewer responsible for the PR until the handoff is accepted.
 
 **Repos may prepare fixes and merge shared tooling and configuration PRs outside its directly maintained repositories.** Follow each consumer's required reviews, CI, automerge, release restrictions and deployment procedures. This permission covers the shared work. It does not transfer the rest of a consumer's queue or change technical access.
 
 The assigned reviewer investigates failures, prepares fixes and merges eligible changes under the repository's rules. Keep Renovate in control of its own branch. Report a specific blocker when a decision or additional access is required. See [daily review](scheduled-tasks.md) for the checks.
 
-### Examples
+### Applying the rule
 
 - **The same formatter update fails in three repositories.** Repos reproduces the common failure once, shares the diagnosis and prepares any necessary fixes. Check each consumer's flags, supported file types and CI on its own head. Different errors may need different fixes.
-- **Bun is pinned in mise.toml.** The project's maintainer owns the Bun update. It may affect runtime behavior, types, a lockfile or a container image. Repos owns an update to mise itself. The file containing a pin does not determine its reviewer.
+- **Two changes touch the same tool configuration.** Updating mise itself changes how the shared toolchain is installed and selected, so Repos takes it. Changing the Node.js or Bun version that runs a project's code, tests or build belongs to that project. Even if several repositories use the same runtime, each can exercise different APIs, resolve a different dependency tree or produce a different artifact.
+- **The same package serves two roles.** Repos handles a formatter used to enforce a shared style. If an application embeds that formatter to rewrite user documents, its maintainer owns compatibility of the output. The package name alone cannot distinguish these cases.
 - **A library update breaks a pateat test.** The pateat maintainer investigates and fixes the compatibility issue. If the investigation identifies a shared preset bug, give Repos a reproducer and retain responsibility for the library PR.
 - **A new hk-config rule requires changes in pateat and fumi.** Repos coordinates both fixes and can merge each when that repository's conditions are met.
 

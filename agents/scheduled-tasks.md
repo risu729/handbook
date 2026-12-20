@@ -7,7 +7,7 @@ Use the [ownership rules](repository-ownership.md) to divide daily review. Repos
 | Input | Example for a dependency review |
 | --- | --- |
 | Purpose | Identify updates requiring code changes, a decision or follow-up on failed checks. |
-| Scope | Match both the repository and the dependency’s role. Keep release and other automation PRs separate. |
+| Scope | Compare actual use against the [decision rule](repository-ownership.md#who-acts-on-a-change). Keep release and other automation PRs separate. |
 | Trigger | A daily invocation in a specified time zone. Check the job's enabled state and last actual start. |
 | Evidence | Repository instructions, PR head and base, diff, release notes, checks, threads and earlier decisions. |
 | Resume point | Last successfully reviewed head and the outstanding condition for each held PR. |
@@ -20,7 +20,7 @@ An entry in a task list does not cause a scheduler to wake. Confirm actual execu
 
 The [private operating example](https://github.com/risu729/infra/blob/59e6590/docs/development.md#daily-renovate-review) combines a daily review across repositories sharing dependencies. This is one way to avoid reading the same upstream release notes repeatedly. Its merge exceptions and deployment checks belong to the individual repositories.
 
-1. Enumerate the assigned open PRs. Include shared tooling outside the Repos project’s primary list in its review. Other projects should route these PRs to Repos and avoid repeating the investigation. Record failures to read any repository explicitly. A partial response cannot establish an empty queue.
+1. Enumerate open PRs in scope. Inspect the changed pins and the commands that consume them. Route by the behavior that needs verification. A fixed package list will miss new tools and confuse different uses of the same package. Repos includes shared tooling outside its primary repositories. Other projects can reuse that investigation. Record failures to read any repository explicitly. A partial response cannot establish an empty queue.
 2. Group by package, distribution source and exact old and new version or digest. Read the upstream release notes once per group. If a changelog omits a relevant behavior, inspect the corresponding upstream diff.
 3. Check each consumer independently. Find actual imports, command flags, settings, generated files and release-only code. Compare breaking changes and deprecations with those uses. Version numbering alone cannot establish impact.
 4. Inspect required checks, any stability delay, review threads, conflicts and base freshness for the current head. Verify which jobs actually executed. A static check cannot establish that a credentialed preview ran. An unavailable preview stays unresolved.
