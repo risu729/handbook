@@ -8,6 +8,6 @@ How I build and maintain software with AI agents.
 
 - [Development](development/) · [Continuous integration](development/ci/) · [Security](development/security/)
 - [Tools](tools/)
-- [Agents](agents/)
+- [Agents](agents/) · [Repository ownership](agents/repository-ownership.md)
 - [Research](research/) · [MCP](research/mcp/) · [Browsers](research/browser/)
 - [Architecture decision records](adr/)

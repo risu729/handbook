@@ -1,5 +1,7 @@
 # Finding users of shared configuration
 
+Repos coordinates the rollout. See [repository ownership](../agents/repository-ownership.md) for the separate daily review assignments.
+
 Count a non-archived repository when it pins the shared component in configuration. A mention in documentation is only a lead.
 
 | Component | Evidence |

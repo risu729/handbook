@@ -1,6 +1,6 @@
 # Daily development review
 
-Keep daily dependency review in place. Use the repository's own development and delivery rules for what can be changed, merged or deployed. The review can run in any environment that can read the necessary repositories and checks. A comparison with [PR-triggered review](../research/dependency-review.md) is still open.
+The [primary maintainer](repository-ownership.md) handles daily dependency review for each assigned repository. Repos also coordinates shared configuration changes across consumers. Use the repository's own development and delivery rules for what can be changed, merged or deployed. The review can run in any environment that can read the necessary repositories and checks. A comparison with [PR-triggered review](../research/dependency-review.md) is still open.
 
 ## What to put in the schedule
 
