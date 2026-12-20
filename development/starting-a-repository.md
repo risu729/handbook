@@ -18,6 +18,14 @@ A research topic can stay in the handbook until development starts. If the new r
 
 For a public repository, apply the [licensing policy](licensing.md) when choosing dependencies and adding the first source files. Include the applicable license text and explain any exceptions.
 
+## Check commit identity before pushing
+
+For commits made locally on the owner's behalf, use the owner's GitHub login and the exact [GitHub-provided noreply address](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address). Set `user.name` and `user.email` with `git config --local` in each clone. A hosted environment can reset global defaults. Keep a repository's designated bot identity for bot-authored records.
+
+Check the actual author and committer on each new commit before its first push. Compare the raw Git fields `%an`, `%ae`, `%cn` and `%ce` privately. Environment variables can override configuration and an amend can retain the previous author. Check the message and trailers such as `Co-authored-by` for private addresses too. Correct attribution before publication and preserve other contributors' credit.
+
+After pushing, verify the GitHub account link. GitHub can use a profile display name and its own committer on web merges. [Email privacy protection](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/blocking-command-line-pushes-that-expose-your-personal-email-address) checks only the most recent commit's author address. A force push alone cannot guarantee [removal of an exposed address](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository#fully-removing-the-data-from-github).
+
 ## Set up development checks
 
 Plan [Git ignores and temporary files](ignores.md) for a clean clone. Follow the [language policy](language.md) and select the applicable [shared configuration](shared-config.md). Start with the [repository and dependency checks](https://github.com/risu729/hk-config/blob/main/docs/adr/0007-check-repository-conventions.md). [Pin tools with mise and verify their Renovate updates](../tools/mise.md).
