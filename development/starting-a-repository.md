@@ -18,7 +18,7 @@ A research topic can stay in the handbook until development starts. If the new r
 
 ## Set up development checks
 
-Follow the [language policy](language.md) and select the applicable [shared configuration](shared-config.md). Start with the [repository and dependency checks](https://github.com/risu729/hk-config/blob/main/docs/adr/0007-check-repository-conventions.md). [Pin tools with mise and verify their Renovate updates](../tools/mise.md).
+Plan [Git ignores and temporary files](ignores.md) for a clean clone. Follow the [language policy](language.md) and select the applicable [shared configuration](shared-config.md). Start with the [repository and dependency checks](https://github.com/risu729/hk-config/blob/main/docs/adr/0007-check-repository-conventions.md). [Pin tools with mise and verify their Renovate updates](../tools/mise.md).
 
 For every language, choose a formatter and the strictest practical lint rules from the first change. Try the tools on representative code, including generated files and fixtures. Verify that a bad example fails, fixes are repeatable and a clean check leaves the tree unchanged. Fix the cause of a warning before considering a narrow, documented exception.
 
