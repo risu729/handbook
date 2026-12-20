@@ -2,7 +2,7 @@
 
 - [Comparing mise backends and update behavior](mise-backends.md)
 - [OpenTofu state and recovery](opentofu-state.md)
-- [Recludat remote vault](recludat.md)
+- [Recludat remote vault experiments](https://github.com/risu729/recludat/blob/main/docs/research/README.md)
 - [LINE ingestion and search](line.md)
 - [Google Maps MCP federation](maps-federation.md)
 - [Dependency review triggers](dependency-review.md)
