@@ -1,6 +1,6 @@
 # Auditing tools installed with mise
 
-Run an optional `Audit mise tools` job in active public repositories that declare project tools with mise. Exclude forks and archived repositories. Leave private repositories out of the scheduled rollout to avoid spending private Actions minutes. A repository without project tools can adopt the job with its first tool.
+Run an optional `Audit mise tools` job in active public repositories that declare project tools with mise. Exclude forks and archived repositories. Leave private repositories out of this rollout to avoid spending private Actions minutes. A repository without project tools can adopt the job with its first tool.
 
 ## When to scan
 
