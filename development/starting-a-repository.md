@@ -22,7 +22,7 @@ Follow the [language policy](language.md) and select the applicable [shared conf
 
 For every language, choose a formatter and the strictest practical lint rules from the first change. Try the tools on representative code, including generated files and fixtures. Verify that a bad example fails, fixes are repeatable and a clean check leaves the tree unchanged. Fix the cause of a warning before considering a narrow, documented exception.
 
-Use the [hk-config catalog and override policy](https://github.com/risu729/hk-config#repo-specific-overrides). Pick an existing shared step when available. For a missing step, use an unchanged hk builtin directly, including when the tool's own configuration can enforce stricter rules. Contribute reusable changes or missing checks to hk-config even for the first consumer. Pin the release in the consumer. Keep project-specific preparation, such as reconstructing a patched upstream tree, in that repository.
+Use the [hk-config catalog and override policy](https://github.com/risu729/hk-config#repo-specific-overrides). Pick an existing shared step when available. Use an uncatalogued hk builtin directly when it fits. If CLI flags cover all required rules, share the flags in hk-config and skip creating a configuration file. Contribute reusable changes or missing checks there even for the first consumer. Pin the release in the consumer. Keep project-specific preparation, such as reconstructing a patched upstream tree, in that repository.
 
 Run the checks locally and on a PR. Verify the [workflow and required checks](ci/workflows.md) against the jobs GitHub actually reports on the PR head.
 
