@@ -20,6 +20,21 @@ are useful checklists. Copy only entries that apply.
   outputs and caches distinct paths. Keep secrets outside the checkout and
   restrict access. Git ignores do not protect files already in the index.
 
+## Decide whether to keep a rule
+
+Keep an exclusion when you can point to a current command that creates the
+file, a supported workflow that uses it, or a specific risk the rule prevents.
+A release job may generate a file that is absent from a fresh clone. A local
+credential may be supplied by hand. Check tests for supported environments,
+too. For example, a repository may need to keep its own records visible
+when a user ignores log directories globally.
+
+When a workflow changes, review its old paths in the same change. Remove rules
+that no longer serve a purpose, including exceptions that no longer match.
+If an archive moves, check that Git still accepts new files at the destination.
+For a sensitive path, check existing worktrees for leftover copies before
+making the path visible. Never print their contents.
+
 ## Verify a change
 
 Run `git -c core.excludesFile=/dev/null status --short --untracked-files=all`
