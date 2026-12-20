@@ -1,6 +1,6 @@
 # Finding users of shared configuration
 
-Repos coordinates the rollout. See [repository ownership](../agents/repository-ownership.md) for the separate daily review assignments.
+Repos owns the rollout and the daily review of shared tooling across consumers. See [repository ownership](../agents/repository-ownership.md) for the boundary with project-specific dependencies.
 
 Count a non-archived repository when it pins the shared component in configuration. A mention in documentation is only a lead.
 
