@@ -12,13 +12,12 @@ These are the intended responsibilities as of December 21, 2026. Verify the actu
 | Repos | Shared configuration, actions and engineering guidance | [renovate-config](https://github.com/risu729/renovate-config), [tsconfigs](https://github.com/risu729/tsconfigs), [hk-config](https://github.com/risu729/hk-config), [wrangler-deploy-action](https://github.com/risu729/wrangler-deploy-action), [handbook](https://github.com/risu729/handbook) |
 | Repos | Small projects, including new features and bug fixes | [github-notification-cleanup](https://github.com/risu729/github-notification-cleanup), [fuyugomori](https://github.com/risu729/fuyugomori), [railnet](https://github.com/risu729/railnet), [kuebiko](https://github.com/risu729/kuebiko), [tayori](https://github.com/risu729/tayori) |
 | infra | Infrastructure and related projects | [infra](https://github.com/risu729/infra), [nebus](https://github.com/risu729/nebus), [skills](https://github.com/risu729/skills), [terraform-provider-github](https://github.com/risu729/terraform-provider-github) |
-| Recludat | Project-specific work for the remote vault | [recludat](https://github.com/risu729/recludat) |
-| Lustret implementation | Project-specific work for the browser service during initial development | [lustret](https://github.com/risu729/lustret) |
-| Each project's own maintainer | Project-specific work | [pateat](https://github.com/risu729/pateat), [kogane](https://github.com/risu729/kogane), [biwa](https://github.com/risu729/biwa), [fumi](https://github.com/risu729/fumi), [suguri](https://github.com/risu729/suguri) |
+| pateat | Project-specific work for pateat and its interdependent services | [pateat](https://github.com/risu729/pateat), [recludat](https://github.com/risu729/recludat), [lustret](https://github.com/risu729/lustret) |
+| Each project's own maintainer | Project-specific work | [kogane](https://github.com/risu729/kogane), [biwa](https://github.com/risu729/biwa), [fumi](https://github.com/risu729/fumi), [suguri](https://github.com/risu729/suguri) |
 
-During the initial rollout, the Recludat maintainer handles project-specific reviews as part of implementation. A separate Claude Project and daily review schedule remain on hold. Repos covers shared tooling and configuration.
+The pateat maintainer also owns project-specific work in recludat and lustret, including their reviews. pateat and these two services depend on each other, so their changes need testing together. Repos still covers shared tooling and configuration in all three repositories.
 
-The current Lustret implementation work includes project-specific reviews. Repos handles shared checks such as hk. Lustret handles changes to the browser image, including Chrome and the browse relay, because they need testing together. This initial assignment leaves longer-term ownership open.
+In lustret, changes to the browser image, including Chrome and the browse relay, stay with the pateat maintainer even when they touch shared checks such as hk, because the image needs testing as a whole.
 
 For a new or unlisted repository, [choose a maintainer and verify coverage](../development/starting-a-repository.md). A shared preset, a common package or access from an agent session does not establish ownership.
 
