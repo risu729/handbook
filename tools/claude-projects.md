@@ -26,9 +26,20 @@ The inventory showed multiple cloud environments and one active bridge. Naming a
 
 ### A status check can outlive its purpose
 
-A task that once reviewed open PRs was disabled on Dec 19 after responsibility had moved. It remained visible in the inventory. Two other recurring jobs had stopped on Dec 12. An API receiver and an independent periodic check could remain active. To audit coverage, compare enabled state, last actual execution, destination and what each job now reads. The mere presence of a schedule, or of a date in a queue, does not establish that any running job consumes it.
+A task that once reviewed open PRs was disabled on Dec 19 after responsibility had moved. It remained visible in the inventory. Two other recurring jobs had stopped on Dec 12. An API receiver and an independent periodic check could remain active. To audit coverage, compare enabled state, last actual execution, destination and what each job now reads. The mere presence of a schedule, or of a date in a queue, does not establish that any running job consumes it. Disabling a redundant project monitor did not retire daily dependency checks.
 
-A thread health check can run quietly. For example, identify an unfinished thread, check whether it needs user input, nudge a stalled worker once and avoid reopening completed work. Keep this separate from [daily development review](../agents/scheduled-tasks.md). Disabling a redundant project monitor did not retire daily dependency checks.
+### Thread health check
+
+This practice applies only to Claude Projects. Each project has exactly one recurring thread health check. It runs once every morning, after the [daily development review](../agents/scheduled-tasks.md), and always posts in the same fixed thread so that a run can see what the previous run did. It watches threads, not repositories.
+
+Each run does the following.
+
+1. List the project's threads. Read the latest messages of every thread that is working, blocked, stopped or failed.
+2. Nudge a thread whose last turn failed or whose machine stopped only once. If the same thread is still stuck at the next run, list it for the owner instead of nudging again. Do not nudge a thread that is blocked on the owner. List it instead.
+3. Ask a thread to resolve itself when its work is finished and it waits on nobody: no open PR, no pending decision and no review or answer owed by the owner. Do not message a thread that is already resolved, because a message reopens it.
+4. Post one short summary with a line per open thread, its state and what it waits on. End with a separate, short list of what only the owner can do. When nothing needs the owner, say so in one line and resolve the health check's own thread.
+
+To check that the health check works, read the task's enabled state and the time it last actually ran, then find the summary from that run. A configured schedule or a delivered wake alone does not show that the run reviewed anything.
 
 ### Delivery through a relay
 
