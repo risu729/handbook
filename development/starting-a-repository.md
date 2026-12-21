@@ -40,7 +40,8 @@ Run the checks locally and on a PR. Verify the [workflow and required checks](ci
 
 ## Verify the handoff
 
-1. Connect the repository to the primary maintainer and include it in the existing or approved new [daily review](../agents/scheduled-tasks.md). Include Repos for shared development tooling and configuration rollouts even when another project owns the repository.
-2. Read back the connected repositories, project instructions and enabled schedule, including its actual targets and time zone. Check access to PRs, diffs and checks. Preserve repository-specific merge and release restrictions.
-3. Apply the [ownership rule](../agents/repository-ownership.md#who-acts-on-a-change) to a shared tool update and a project-specific update. Each should have one responsible reviewer. Transfer outstanding work and remove obsolete assignments.
-4. Verify the first scheduled run actually inspected this repository. Distinguish an empty queue from missing access or a skipped target. Resolve gaps or duplicates before considering setup complete.
+1. Record who handles project work and who handles shared tools. Confirm that the assigned workflow can read repository instructions, pull requests, diffs and checks. Preserve repository-specific merge and release restrictions.
+2. Apply the [ownership rule](../agents/repository-ownership.md#who-acts-on-a-change) to a shared tool update and a project-specific update. Each should have one responsible reviewer. Transfer outstanding work and remove obsolete assignments.
+3. If the owner requested [scheduled review](../agents/scheduled-tasks.md), check the configured repositories, enabled state and time zone. Record any access gaps or skipped targets. Leave setup and verification of a review schedule out of the handoff when the owner has deferred it.
+
+Repository setup can finish once the responsibilities and access checks are clear. There is no need to wait for a scheduled run or monitor it. Report only the checks actually performed.

@@ -14,7 +14,7 @@ Use the [ownership rules](repository-ownership.md) to divide daily review. Repos
 | Notification | Changed findings, blockers and decisions. Silence on an uneventful successful run where the project permits it. |
 | Stop condition | A PR closes, the task loses access, a required decision is missing or a repository-specific hold applies. Distinguish each case. |
 
-An entry in a task list does not cause a scheduler to wake. Confirm actual execution with a read-only first run. Use an explicit timezone for the trigger and record the date in that zone. For a recurring job, a fresh session can reconstruct the review from repository state and checkpoints. A long-lived session can lose context or stop receiving reminders.
+Scheduling is separate from [repository setup](../development/starting-a-repository.md#verify-the-handoff). When a schedule is requested, check its actual configuration and use an explicit time zone. If reporting on a run, use its execution record and give the date in that zone. For a recurring job, a fresh session can reconstruct the review from repository state and checkpoints. A long-lived session can lose context or stop receiving reminders.
 
 ## Reviewing one batch
 
