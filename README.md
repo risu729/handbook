@@ -9,5 +9,5 @@ How I build and maintain software with AI agents.
 - [Development](development/) · [Continuous integration](development/ci/) · [Security](development/security/)
 - [Tools](tools/)
 - [Agents](agents/) · [Repository ownership](agents/repository-ownership.md)
-- [Research](research/) · [MCP](research/mcp/) · [Browsers](research/browser/)
+- [Research](research/) · [MCP](research/mcp/) · [Lustret browser experiments](https://github.com/risu729/lustret/tree/main/docs/research)
 - [Architecture decision records](adr/)

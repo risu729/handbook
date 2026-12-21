@@ -8,6 +8,6 @@
 - [Dependency review triggers](dependency-review.md)
 
 - [Model Context Protocol](mcp/)
-- [Browsers](browser/)
+- [Lustret browser experiments](https://github.com/risu729/lustret/tree/main/docs/research)
 
 [Handbook](../)
