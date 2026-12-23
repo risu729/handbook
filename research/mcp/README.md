@@ -1,6 +1,6 @@
 # Model Context Protocol
 
-What happens between a server advertising a feature and a user completing an operation? This collection compares direct connections, Cloudflare MCP Portal and real client surfaces in December 2026. Each result belongs to the version, route and session tested.
+What happens between a server advertising a feature and a user completing an operation? This collection compares direct connections, Cloudflare MCP Portal and real client surfaces in December 2026. Each result belongs to the version, route and session tested. For the version my projects should support, see [Supported MCP version](../../development/mcp-version.md).
 
 ## Start with a question
 

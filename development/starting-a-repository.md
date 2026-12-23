@@ -18,6 +18,8 @@ A research topic can stay in the handbook until development starts. If the new r
 
 For a public repository, apply the [licensing policy](licensing.md) when choosing dependencies and adding the first source files. Include the applicable license text and explain any exceptions.
 
+If the project includes an MCP server or client, follow the [supported MCP version](mcp-version.md).
+
 ## Check commit identity before pushing
 
 For commits made locally on the owner's behalf, use the owner's GitHub login and the exact [GitHub-provided noreply address](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address). Set `user.name` and `user.email` with `git config --local` in each clone. A hosted environment can reset global defaults. Keep a repository's designated bot identity for bot-authored records.
