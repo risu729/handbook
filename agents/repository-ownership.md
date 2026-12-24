@@ -9,7 +9,7 @@ These are the intended responsibilities as of December 24, 2026. Verify the actu
 | Maintainer | Scope | Repositories |
 | --- | --- | --- |
 | Repos | Personal development environment | [dotfiles](https://github.com/risu729/dotfiles) |
-| Repos | Shared configuration, actions and engineering guidance | [renovate-config](https://github.com/risu729/renovate-config), [tsconfigs](https://github.com/risu729/tsconfigs), [hk-config](https://github.com/risu729/hk-config), [wrangler-deploy-action](https://github.com/risu729/wrangler-deploy-action), [handbook](https://github.com/risu729/handbook) |
+| Repos | Shared configuration, actions and engineering guidance | [renovate-config](https://github.com/risu729/renovate-config), [tsconfigs](https://github.com/risu729/tsconfigs), [repo-checks](https://github.com/risu729/repo-checks), [wrangler-deploy-action](https://github.com/risu729/wrangler-deploy-action), [handbook](https://github.com/risu729/handbook) |
 | Repos | Small projects, including new features and bug fixes | [github-notification-cleanup](https://github.com/risu729/github-notification-cleanup), [fuyugomori](https://github.com/risu729/fuyugomori), [railnet](https://github.com/risu729/railnet), [kuebiko](https://github.com/risu729/kuebiko), [tayori](https://github.com/risu729/tayori), [portfolio](https://github.com/risu729/portfolio) |
 | infra | Infrastructure and related projects | [infra](https://github.com/risu729/infra), [nebus](https://github.com/risu729/nebus), [skills](https://github.com/risu729/skills), [terraform-provider-github](https://github.com/risu729/terraform-provider-github) |
 | pateat | Project-specific work for pateat and its interdependent services, the remote vault and the browser service | [pateat](https://github.com/risu729/pateat), [recludat](https://github.com/risu729/recludat), [lustret](https://github.com/risu729/lustret) |
@@ -41,7 +41,7 @@ The assigned reviewer investigates failures, prepares fixes and merges eligible 
 - **Two changes touch the same tool configuration.** Updating mise itself changes how the shared toolchain is installed and selected, so Repos takes it. Changing the Node.js or Bun version that runs a project's code, tests or build belongs to that project. Even if several repositories use the same runtime, each can exercise different APIs, resolve a different dependency tree or produce a different artifact.
 - **The same package serves two roles.** Repos handles a formatter used to enforce a shared style. If an application embeds that formatter to rewrite user documents, its maintainer owns compatibility of the output. The package name alone cannot distinguish these cases.
 - **A library update breaks a pateat test.** The pateat maintainer investigates and fixes the compatibility issue. If the investigation identifies a shared preset bug, give Repos a reproducer and retain responsibility for the library PR.
-- **A new hk-config rule requires changes in pateat and fumi.** Repos coordinates both fixes and can merge each when that repository's conditions are met.
+- **A new repo-checks rule requires changes in pateat and fumi.** Repos coordinates both fixes and can merge each when that repository's conditions are met.
 
 For a mixed PR, split the updates when practical. Otherwise have one reviewer coordinate the PR and request only the missing evidence from the other maintainer. Agree who will rebase or merge before either takes action.
 

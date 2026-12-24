@@ -48,6 +48,6 @@ Check both a generated file and a source file with a similar name. Before
 narrowing an existing rule, check for credentials left at old paths.
 
 For tracked files that need different lint or formatting coverage, follow
-[hk-config's file selection guidance](https://github.com/risu729/hk-config/blob/main/AGENTS.md#file-selection).
+[repo-checks's file selection guidance](https://github.com/risu729/repo-checks/blob/main/AGENTS.md#file-selection).
 
 [Development](./)
