@@ -38,6 +38,6 @@ Keep the walk in the normal test run if it takes seconds. Move a longer one out 
 The walk covers about 19,000 states in about 20 seconds. It found that a lost connection let the same handoff be sent twice, although the design forbids it and the example tests passed ([tayori#153](https://github.com/risu729/tayori/pull/153)). Two lessons came from the review:
 
 - The first version passed with three kinds of broken code. It left an in-memory flag out of the state, never waited to just before the end of a day, and read its times from the code under test.
-- The walk follows the assumptions it is given. It takes a 5xx answer to mean that the receiver did nothing, because the design says so. Question such assumptions separately.
+- The walk follows the assumptions it is given. The first version took a 5xx answer to mean that the receiver did nothing, because the design said so. A Cloudflare 524 can follow a request that the receiver acted on, so the design was wrong and the walk passed. Question such assumptions separately.
 
 [Development](./) · [Handbook](../)
