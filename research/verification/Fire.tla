@@ -1,7 +1,10 @@
 ---- MODULE Fire ----
-\* A relay that wakes a receiver at most once per id, and at most Limit times.
+\* A relay that wakes a receiver at most once per id, and at most Limit times in
+\* total.
 \* The network is a separate process: a request or an answer can still be under
 \* way after the relay has given up on it or restarted.
+\* Left out: time (the lock, the rolling limits, the retention), response bodies
+\* and failed saves. Assumed: a receiver that refuses a request did not run it.
 EXTENDS Naturals, FiniteSets
 
 CONSTANTS Ids, Limit, MaxRestarts,
