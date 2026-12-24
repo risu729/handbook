@@ -28,18 +28,21 @@ The inventory showed multiple cloud environments and one active bridge. Naming a
 
 A task that once reviewed open PRs was disabled on Dec 19 after responsibility had moved. It remained visible in the inventory. Two other recurring jobs had stopped on Dec 12. An API receiver and an independent periodic check could remain active. To audit coverage, compare enabled state, last actual execution, destination and what each job now reads. The mere presence of a schedule, or of a date in a queue, does not establish that any running job consumes it. Disabling a redundant project monitor did not retire daily dependency checks.
 
-### Thread health check
+### One daily run with a thread health check
 
-This practice applies only to Claude Projects. Each project has exactly one recurring thread health check. It runs once every morning, after the [daily development review](../agents/scheduled-tasks.md), and always posts in the same fixed thread so that a run can see what the previous run did. It watches threads, not repositories.
+This practice applies only to Claude Projects. Each project with a daily check has exactly one recurring task for it. It runs once every morning and always posts in the same fixed thread so that a run can see what the previous run did. One run does the [daily development review](../agents/scheduled-tasks.md) first, then the thread health check, then one report. Other recurring checks a project makes each morning belong in the same run. On 2026-12-24 JST the owner chose this over separate tasks and reporting threads. A project that only has a weekly task keeps it as it is. Keep the resume point in a durable file and rebuild the state from it, because a long-lived session can lose context.
 
-Each run does the following.
+The thread health check watches threads, not repositories. Run it even when the review before it could not be finished.
 
-1. List the project's threads. Read the latest messages of every thread that is working, blocked, stopped or failed.
-2. Nudge a thread whose last turn failed or whose machine stopped only once. If the same thread is still stuck at the next run, list it for the owner instead of nudging again. Do not nudge a thread that is blocked on the owner. List it instead.
+1. List the project's threads. Read the latest messages of every thread that is working, blocked, stopped or failed. Leave out the thread the run itself uses.
+2. Nudge a thread once if its last turn failed or its machine stopped, and record the nudge at the resume point. If the same thread is still stuck at the next run, list it for the owner instead of nudging again. Do not nudge a thread that is blocked on the owner. List it instead.
 3. Ask a thread to resolve itself when its work is finished and it waits on nobody: no open PR, no pending decision and no review or answer owed by the owner. Do not message a thread that is already resolved, because a message reopens it.
-4. Post one short summary with a line per open thread, its state and what it waits on. End with a separate, short list of what only the owner can do. When nothing needs the owner, say so in one line and resolve the health check's own thread.
 
-To check that the health check works, read the task's enabled state and the time it last actually ran, then find the summary from that run. A configured schedule or a delivered wake alone does not show that the run reviewed anything.
+Then post one report covering every check in the run. Give each open thread a line with its state and what it waits on. Put everything that only the owner can do in one list, and write each item once even when more than one check found it. When there is nothing to report and nothing waits on the owner, post nothing. Open threads that need nothing, unchanged held items and PRs left to other maintainers are not reasons to post. Report a repository or thread that could not be read, or a check that could not be finished. When nothing needs the owner and no PR from the run is waiting on CI, resolve the run's own thread.
+
+When merging existing tasks, carry their rules on merging, ownership and exclusions over unchanged. Save and read back the combined prompt before disabling the old tasks. Disable them instead of deleting them so that the change can be reversed.
+
+To check that the run works, read the task's enabled state and the time it last actually ran, then find the report or the updated resume point from that run. A quiet run leaves no report. A configured schedule or a delivered wake alone does not show that the run reviewed anything.
 
 ### Delivery through a relay
 
