@@ -16,7 +16,7 @@ Keep findings advisory. An existing advisory that does not affect the project sh
 
 ## Implementation and verification
 
-Use the [shared audit action](https://github.com/risu729/hk-config/tree/main/.github/actions/mise-audit) and [example workflow](https://github.com/risu729/hk-config/blob/main/.github/workflows/mise-audit.yml). Keep triggers, the job name, the mise version and the permission to publish results in the caller. A composite action keeps the shared logic covered by the [workflow lockfile](https://github.com/risu729/hk-config/blob/main/docs/adr/0005-lock-github-actions-with-the-workflow-lockfile.md). Use a released tag and regenerate `actions.lock`.
+Use the [shared audit action](https://github.com/risu729/repo-checks/tree/main/.github/actions/mise-audit) and [example workflow](https://github.com/risu729/repo-checks/blob/main/.github/workflows/mise-audit.yml). Keep triggers, the job name, the mise version and the permission to publish results in the caller. A composite action keeps the shared logic covered by the [workflow lockfile](https://github.com/risu729/repo-checks/blob/main/docs/adr/0005-lock-github-actions-with-the-workflow-lockfile.md). Use a released tag and regenerate `actions.lock`.
 
 Verify the run on the current PR head and the push run on the default branch after merging. Setup verification is complete when the upload step in both runs reports that GitHub finished processing the analysis.
 
