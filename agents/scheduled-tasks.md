@@ -16,6 +16,8 @@ Use the [ownership rules](repository-ownership.md) to divide daily review. Repos
 
 Scheduling is separate from [repository setup](../development/starting-a-repository.md#verify-the-handoff). When a schedule is requested, check its actual configuration and use an explicit time zone. If reporting on a run, use its execution record and give the date in that zone. For a recurring job, a fresh session can reconstruct the review from repository state and checkpoints. A long-lived session can lose context or stop receiving reminders.
 
+In a Claude Project, this review and the thread health check share [one daily run and one report](../tools/claude-projects.md#one-daily-run-with-a-thread-health-check).
+
 ## Reviewing one batch
 
 The [private operating example](https://github.com/risu729/infra/blob/59e6590/docs/development.md#daily-renovate-review) combines a daily review across repositories sharing dependencies. This is one way to avoid reading the same upstream release notes repeatedly. Its merge exceptions and deployment checks belong to the individual repositories.
