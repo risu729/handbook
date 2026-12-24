@@ -8,6 +8,7 @@
 - [Supported MCP version](mcp-version.md)
 - [Licensing public repositories](licensing.md)
 - [Repository links](links.md)
+- [Checking every case](verification.md)
 - [Continuous integration](ci/)
 - [Security](security/)
 

@@ -6,6 +6,7 @@
 - [LINE ingestion and search](line.md)
 - [Google Maps MCP federation](maps-federation.md)
 - [Dependency review triggers](dependency-review.md)
+- [A walk around real code compared with TLA+](verification/)
 
 - [Model Context Protocol](mcp/)
 - [Lustret browser experiments](https://github.com/risu729/lustret/tree/main/docs/research)
