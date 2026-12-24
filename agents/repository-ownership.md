@@ -4,13 +4,13 @@ Each listed repository has one primary maintainer for features, bugs and project
 
 ## Assignments
 
-These are the intended responsibilities as of December 21, 2026. Verify the actual schedule and repository access separately.
+These are the intended responsibilities as of December 24, 2026. Verify the actual schedule and repository access separately.
 
 | Maintainer | Scope | Repositories |
 | --- | --- | --- |
 | Repos | Personal development environment | [dotfiles](https://github.com/risu729/dotfiles) |
 | Repos | Shared configuration, actions and engineering guidance | [renovate-config](https://github.com/risu729/renovate-config), [tsconfigs](https://github.com/risu729/tsconfigs), [hk-config](https://github.com/risu729/hk-config), [wrangler-deploy-action](https://github.com/risu729/wrangler-deploy-action), [handbook](https://github.com/risu729/handbook) |
-| Repos | Small projects, including new features and bug fixes | [github-notification-cleanup](https://github.com/risu729/github-notification-cleanup), [fuyugomori](https://github.com/risu729/fuyugomori), [railnet](https://github.com/risu729/railnet), [kuebiko](https://github.com/risu729/kuebiko), [tayori](https://github.com/risu729/tayori) |
+| Repos | Small projects, including new features and bug fixes | [github-notification-cleanup](https://github.com/risu729/github-notification-cleanup), [fuyugomori](https://github.com/risu729/fuyugomori), [railnet](https://github.com/risu729/railnet), [kuebiko](https://github.com/risu729/kuebiko), [tayori](https://github.com/risu729/tayori), [portfolio](https://github.com/risu729/portfolio) |
 | infra | Infrastructure and related projects | [infra](https://github.com/risu729/infra), [nebus](https://github.com/risu729/nebus), [skills](https://github.com/risu729/skills), [terraform-provider-github](https://github.com/risu729/terraform-provider-github) |
 | pateat | Project-specific work for pateat and its interdependent services, the remote vault and the browser service | [pateat](https://github.com/risu729/pateat), [recludat](https://github.com/risu729/recludat), [lustret](https://github.com/risu729/lustret) |
 | Each project's own maintainer | Project-specific work | [kogane](https://github.com/risu729/kogane), [biwa](https://github.com/risu729/biwa), [fumi](https://github.com/risu729/fumi), [suguri](https://github.com/risu729/suguri) |
