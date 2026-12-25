@@ -30,7 +30,7 @@ A task that once reviewed open PRs was disabled on Dec 19 after responsibility h
 
 ### One daily run with a thread health check
 
-This practice applies only to Claude Projects. Each project with a daily check has exactly one recurring task for it. It runs once every morning and always posts in the same fixed thread so that a run can see what the previous run did. One run does the [daily development review](../agents/scheduled-tasks.md) first, then the thread health check, then one report. Other recurring checks a project makes each morning belong in the same run. On 2026-12-24 JST the owner chose this over separate tasks and reporting threads. A project that only has a weekly task keeps it as it is. Keep the resume point in a durable file and rebuild the state from it, because a long-lived session can lose context.
+This practice applies only to Claude Projects. Each project with a daily check has exactly one recurring task for it. It runs once every morning and always posts in the same fixed thread so that a run can see what the previous run did. One run does the [daily development review](../agents/scheduled-tasks.md) first, then the thread health check, then one report. Other recurring checks a project makes each morning belong in the same run. On 2026-12-24 JST the owner chose this over separate tasks and reporting threads. A project that only has a weekly task keeps it as it is. Keep the resume point in a durable place, such as a project memory document or a file in the project's shared folder, and rebuild the state from it, because a long-lived session can lose context. Every run, quiet or not, records there when it ran.
 
 The thread health check watches threads, not repositories. Run it even when the review before it could not be finished.
 
@@ -42,7 +42,7 @@ Then post one report covering every check in the run. Give each open thread a li
 
 When merging existing tasks, carry their rules on merging, ownership and exclusions over unchanged. Save and read back the combined prompt before disabling the old tasks. Disable them instead of deleting them so that the change can be reversed.
 
-To check that the run works, read the task's enabled state and the time it last actually ran, then find the report or the updated resume point from that run. A quiet run leaves no report. A configured schedule or a delivered wake alone does not show that the run reviewed anything.
+To check that the run works, read the task's enabled state and the time it last actually ran, then find the report from that run or, after a quiet run, the run time it recorded at the resume point. A quiet run leaves no report, so a missing report alone does not show that the run failed. A configured schedule or a delivered wake alone does not show that the run reviewed anything.
 
 ### Delivery through a relay
 
