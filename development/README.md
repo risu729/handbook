@@ -12,6 +12,7 @@
 - [Repository links](links.md)
 - [Checking every case](verification.md)
 - [Secrets and settings of a Worker](worker-settings.md)
+- [Limiting which Workers may call a Worker](worker-callers.md)
 - [Continuous integration](ci/)
 - [Security](security/)
 
