@@ -30,7 +30,7 @@ After pushing, verify the GitHub account link. GitHub can use a profile display 
 
 ## Set up development checks
 
-Plan [Git ignores and temporary files](ignores.md) for a clean clone. Follow the [language policy](language.md) and select the applicable [shared configuration](shared-config.md). Start with the [repository and dependency checks](https://github.com/risu729/repo-checks/blob/main/docs/adr/0007-check-repository-conventions.md). [Pin tools with mise and verify their Renovate updates](../tools/mise.md).
+Plan [Git ignores and temporary files](ignores.md) for a clean clone. Follow the [language policy](language.md) and select the applicable [shared configuration](shared-config.md). Start with the [repository and dependency checks](https://github.com/risu729/repo-checks/blob/main/docs/adr/0007-check-repository-conventions.md). [Pin tools with mise and verify their Renovate updates](../tools/mise.md). [Leave out default values](configuration-defaults.md).
 
 Once an enabled Renovate configuration is on the default branch, open the repository in the [Mend portal](https://developer.mend.io/github/risu729) and choose Actions > Run Renovate scan. Mend runs a job as soon as the repository is created. If that job finds no configuration, or one with `"enabled": false`, Mend marks the repository `disabled` and then [schedules it only once a month](https://docs.renovatebot.com/mend-hosted/job-scheduling/#renovate-status). Adding or enabling the configuration later did not start a job in four repositories created in December 2026. Confirm that the job log no longer ends in `disabled-no-config` or `disabled-by-config`.
 
