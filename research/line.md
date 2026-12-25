@@ -39,6 +39,19 @@ The initial room-grant proposal gave way to one persistent LINEJS receiver with 
 4. After persistence, send only event ID, kind and time through a signed notification outbox. Suppress backfill notifications. See [the notification pattern](https://github.com/risu729/fumi/blob/main/docs/adr/0003-signed-notification-webhooks.md).
 5. Start with read and search. Receipt and send operations would require separate authorization. Use stable operation IDs and reconcile an uncertain send before retrying. A private request path suits interactive work and a [pull consumer](https://developers.cloudflare.com/queues/configuration/pull-consumers/) suits deferred work.
 
+## LINEJS source review on December 25, 2026
+
+This covers [v3.6.14](https://github.com/evex-dev/linejs/tree/v3.6.14), the latest release that day. It is a source review. No account was connected and no request was sent to LINE.
+
+| Behavior | Consequence for a receiver |
+| --- | --- |
+| Talk calls with a modern token [default](https://github.com/evex-dev/linejs/blob/v3.6.14/packages/linejs/base/core/mod.ts#L186-L189) to the [encrypted gateway](https://github.com/evex-dev/linejs/blob/v3.6.14/packages/linejs/base/request/legy.ts#L17). A [LINEJS user](https://github.com/evex-dev/linejs/issues/280), [line-rs](https://github.com/softnetics/line-rs/commit/addf69c) and [a line-mcp-server fork](https://github.com/mmmkmkmkm/line-mcp-server/commit/b5b29e8) report that it has answered 404 since about November 18. | Set `legy: { encrypted: false }` before login. |
+| A QR login that receives no key chain [tries to register a new Letter Sealing key](https://github.com/evex-dev/linejs/blob/v3.6.14/packages/linejs/base/login/mod.ts#L298-L304). line-rs [removed the same step](https://github.com/softnetics/line-rs/pull/12) because other devices cannot decrypt messages sealed to that key. Its author says the registration usually fails. | Block the registration. Treat a missing key chain as a failed login. |
+| Decrypting a group message can [register a new group key](https://github.com/evex-dev/linejs/blob/v3.6.14/packages/linejs/base/e2ee/mod.ts#L296-L313) when the server has none. | Passive receipt can write to the account. Allow only named calls instead of blocking known writes. |
+| An error in a sync response is [caught without sending the next request](https://github.com/evex-dev/linejs/blob/v3.6.14/packages/linejs/base/push/connManager.ts#L433-L435). | New messages can stop while the connection stays open. Watch progress and reconnect. |
+| The sync position [advances when an event is queued in memory](https://github.com/evex-dev/linejs/blob/v3.6.14/packages/linejs/base/push/connManager.ts#L358-L362), before the caller stores it. | Save the position together with the stored event and resume from it. A full sync can still skip events, so record the gap. |
+| The [request log event](https://github.com/evex-dev/linejs/blob/v3.6.14/packages/linejs/base/request/mod.ts#L137-L144) includes the headers, which carry the access token. | Never forward raw library logs. |
+
 ## Tests before adoption
 
 Use consenting participants or test accounts in one direct conversation and one group. Keep other clients from opening the test conversation. Check sender receipt and primary-device unread state after passive delivery, stored search and explicit refresh separately. Test concurrent PC login, old encrypted messages, missing attachments, interrupted ingestion, a repeated event, an edit and a notification retry. Include Japanese substrings and emoji in synthetic search cases. Measure which old messages can be recovered and clearly label the archive start date. No promise of complete pre-enrollment history follows from successful live delivery.
