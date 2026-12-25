@@ -25,3 +25,14 @@ Capture the names and conclusions reported for a real PR head in each case. Comp
 | New head or retry | The conclusion belongs to the intended commit and current attempt. |
 
 Record the actual unexpanded name when the matrix is skipped. Verify each repository before changing its rules. These are design checks, with no workflow or protection change implied.
+
+## Rolling out a required check
+
+1. Open the workflow pull request and read the check runs on its head. Take the exact names, including the prefix of a reusable workflow, and the ID of the app that reported them. Keep code scanning in its own ruleset rule.
+2. Review the ruleset change and the workflow change together.
+3. Apply the ruleset first and read back the effective rules of the branch. Then merge the workflow. The other order leaves a time in which the new check exists but is not required.
+4. Update older pull requests that do not report the new name yet.
+
+A job that evaluates others should read each dependency's result. Do not rely on `failure()` alone, for example for a timeout.
+
+Require an up-to-date branch only where a merge applies infrastructure or something similar that depends on the exact base. Elsewhere, without a merge queue, each merge makes every other ready pull request update its branch and run its checks again.
