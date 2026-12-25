@@ -1,6 +1,6 @@
 # Limiting which Workers may call a Worker
 
-A [service binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/) does not prove who is calling. The calling Worker declares it in its own configuration, and the receiver does not confirm it. A header that the caller sets proves nothing either. "Reachable only through a service binding" says how a call arrives, not who sent it.
+A [service binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/) and its [`props`](https://developers.cloudflare.com/workers/runtime-apis/context/#props) do not prove who is calling. The calling Worker declares both in its own configuration, and the receiver does not confirm them. [A check](#can-props-identify-the-caller) showed this for `props`, although Cloudflare's documentation says otherwise. A header that the caller sets proves nothing either. "Reachable only through a service binding" says how a call arrives, not who sent it.
 
 **A Worker that should answer only certain Workers checks the caller's [OIDC token](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-tokens/).** The owner decided this on 2026-12-25 at 10:13 UTC. Cloudflare signs the token, and its [`sub`](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-identity/) names the Worker that asked for it.
 
@@ -18,5 +18,21 @@ Worker IDs are not secret, but a Worker that is deleted and created again [gets 
 **Rolling it out:** first let the caller send the token while the receiver ignores it, then let the receiver require it. If one release deploys both Workers, use two releases.
 
 **What this does not cover:** a credential that can deploy an allowed caller, and data in D1 or R2, which other Workers can bind directly.
+
+## Can `props` identify the caller?
+
+Cloudflare's page on [`props`](https://developers.cloudflare.com/workers/runtime-apis/context/#props) says that only someone who may edit and deploy the receiving Worker can set them, so their content is authentic. Its page on [permissions](https://developers.cloudflare.com/workers/authorization/workers/#bindings) says that deploying a Worker with bindings to resources such as KV, R2 or D1 needs Editor access to that Worker only. It does not mention service bindings.
+
+On December 25, 2026, a check used two test Workers in one account, A and B. An API token had the Editor role on A only.
+
+| Step with this token | Result |
+| --- | --- |
+| Read or deploy B | Refused with HTTP 403 |
+| Deploy A with a binding to a named entrypoint of B, without `props` | Accepted |
+| Upload a version of A with the same binding and `props` | Accepted |
+| Deploy A with the same binding and `props` | Accepted |
+| Call B from A | B received exactly these `props`. B itself had not changed |
+
+Editor access to one Worker was therefore enough to call another Worker with freely chosen `props`. The check ran once, through the API and within one account. It did not cover other binding types. Cloudflare may change the behavior or the documentation, so repeat the check before drawing a different conclusion.
 
 [Secrets and settings of a Worker](worker-settings.md) · [Development](./) · [Handbook](../)
