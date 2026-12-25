@@ -7,6 +7,7 @@ A [service binding](https://developers.cloudflare.com/workers/runtime-apis/bindi
 1. **Caller:** add an `oidc_tokens` binding whose audience names the receiver and the permission, such as `example-vault/read-v1`. Send a new token with each call and never log it.
 2. **Receiver:** verify the signature with the account's published keys, and the issuer, algorithm, exact audience and expiry. Require `execution` to be `deployed`. Compare the whole `sub` with `worker:<ID>` of each allowed Worker, because a preview has the same beginning. Refuse the call if anything fails, also when the keys cannot be read.
 3. **Place the check where the work is done.** If a Durable Object holds the data or does the work, check in the object. Another Worker can [bind to its class with `script_name`](https://developers.cloudflare.com/workers/wrangler/configuration/#durable-objects) without passing through your entrypoint.
+4. **Hide helper methods.** Over RPC, a caller can call [every method and getter that the class declares](https://developers.cloudflare.com/workers/runtime-apis/rpc/visibility/) in a `WorkerEntrypoint` or `DurableObject`, so a helper that runs after the check can also be called without it. TypeScript's `private` does not prevent this, because it is gone at run time. Give anything a caller must not reach a name that starts with `#`.
 
 [Recludat's check](https://github.com/risu729/recludat/blob/main/workers/caller.mjs) is an example. Use `props` for settings, such as which resource a binding is for, and the token to decide who may call.
 
