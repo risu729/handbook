@@ -6,7 +6,12 @@
 | Setting that is not secret but should not be public, such as an Access audience | GitHub Actions variable, declared in the private `infra` repository. It may appear in job logs | Every deploy passes it from `vars` |
 | Setting that may be public | `cloudflare.config.ts` | Every deploy |
 
-The owner chose this on 2026-12-25. Repositories that still keep a value only in Cloudflare move it the next time the value is replaced, because Cloudflare never shows a stored secret again.
+For settings that are not secret, the owner chose variables over secrets on 2026-12-24 at 18:10 UTC, knowing that GitHub does not mask them and that anyone can read the job logs of a public repository. This holds for public repositories too. Two groups stay environment secrets:
+
+- **Personal values,** such as an email address, and a configuration whose content has not been checked for them.
+- **The settings of [recludat](https://github.com/risu729/recludat) and [lustret](https://github.com/risu729/lustret),** which `infra` already declares as environment secrets. They work, so there is no need to move them.
+
+The owner chose GitHub as the source of secrets on 2026-12-25. Repositories that still keep a value only in Cloudflare move it the next time the value is replaced, because Cloudflare never shows a stored secret again.
 
 Two kinds of secret stay out of GitHub:
 
