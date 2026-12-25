@@ -9,6 +9,7 @@
 - [Licensing public repositories](licensing.md)
 - [Repository links](links.md)
 - [Checking every case](verification.md)
+- [Secrets and settings of a Worker](worker-settings.md)
 - [Continuous integration](ci/)
 - [Security](security/)
 
