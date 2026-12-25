@@ -33,6 +33,23 @@ In the isolated Instant and Duet interactive portal experiments, aggregate measu
 
 ChatGPT regular chat, Duet Main and Grok Bot each rendered the interactive control and returned 42 with a fresh receipt. A focused Duet task did not show the same interactive UI in the tested view. Dot and Muse showed fallback. Check the actual product surface rather than inferring rendering from a capability bit. The Grok diagnostic call negotiated legacy MCP and reported no Apps capability even though the separate interactive test worked.
 
+## Turning off the GitHub server's cards
+
+On December 25, 2026, a local build of [github-mcp-server abadc77](https://github.com/github/github-mcp-server/tree/abadc77) ran with a dummy token and a stub in place of the GitHub API. Tool lists came from HTTP mode. Calls came from stdio mode with a client that declared `io.modelcontextprotocol/ui`.
+
+`issue_write`, `create_pull_request`, `update_pull_request` and `get_me` declare a card. The first three returned a form and sent no API request. A call with [a parameter the form lacks](https://github.com/github/github-mcp-server/blob/abadc77/pkg/github/ui_capability.go#L62-L77), such as `parent_issue_number` on `issue_write`, ran directly.
+
+[Feature flags](https://github.com/github/github-mcp-server/blob/abadc77/docs/feature-flags.md) change this. In HTTP mode they go in the `X-MCP-Features` header or `?features=` on the URL. In stdio mode they go in `--features`.
+
+| Flag | Default tools | Result |
+| --- | --- | --- |
+| None | 47 | `issue_write`, `create_pull_request` and `update_pull_request` return forms. |
+| `issues_granular` | 63 | `create_issue` and 17 other tools without cards replace `issue_write` and `sub_issue_write`. `create_issue` takes no labels, assignees or milestone. The pull request forms stay. |
+| `pull_requests_granular` | 62 | 18 tools without cards replace `update_pull_request` and the two review writing tools. Title, body and state edits run at once, but no tool changes the base branch. `create_pull_request` and `issue_write` keep their forms. |
+| `mcp_apps_disable_form_deferral` | 47 | Writes run at once. The cards stay declared. |
+
+GitHub's hosted server and real clients were not tested with these flags. In Claude, [blocking an interactive tool](https://claude.com/docs/connectors/interactive) removes the whole tool, not only its card.
+
 ## Limits
 
 A fallback alone cannot tell us whether the host fetched the HTML internally. A successful numeric callback does not show that file helpers, a picker or a download work. For those, check [transfer evidence](files.md). A one-time decision from an elicitation card uses [a separate protocol](elicitation.md).
