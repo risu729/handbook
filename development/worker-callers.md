@@ -33,6 +33,6 @@ On December 25, 2026, a check used two test Workers in one account, A and B. An 
 | Deploy A with the same binding and `props` | Accepted |
 | Call B from A | B received exactly these `props`. B itself had not changed |
 
-Editor access to one Worker was therefore enough to call another Worker with freely chosen `props`. The check ran once, through the API and within one account. It did not cover other binding types. Cloudflare may change the behavior or the documentation, so repeat the check before drawing a different conclusion.
+Editor access to one Worker was therefore enough to call another Worker with freely chosen `props`. The check ran once, through the API and within one account. It did not cover other binding types. The contradiction is reported in [cloudflare-docs issue 36764](https://github.com/cloudflare/cloudflare-docs/issues/36764). Cloudflare may change the behavior or the documentation, so repeat the check before drawing a different conclusion.
 
 [Secrets and settings of a Worker](worker-settings.md) · [Development](./) · [Handbook](../)
