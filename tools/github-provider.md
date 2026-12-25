@@ -77,4 +77,4 @@ Test import and a second plan. On a disposable target with permission,
 exercise create, drift correction and removal. Confirm the next plan is
 clean and independently read back the values before retiring the old writer.
 
-[Tools](./) · [Handbook](../)
+[GitHub settings and API behavior](github.md) · [Tools](./) · [Handbook](../)

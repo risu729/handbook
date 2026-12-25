@@ -45,3 +45,5 @@ For the controlled POST to `/control`, the original test used 32 random bytes re
 Cleanup exposed a second failure mode. An exact comparison stopped on refreshed `actor_providers` and `oidc` fields. [A separate diagnostic](https://github.com/risu729/infra/pull/378) showed absent actors, audiences and inline keys represented as empty, with unchanged issuer, empty discovery and matching remaining fields. That observation is specific to the compared provider. It does not authorize ignoring trust-policy drift or assuming deletion succeeded.
 
 The subsequent cleanup demonstrated an independent API dependency. Simultaneous disablement stopped part way through because IAM depended on IAM Credentials. After checking actual state, [PR 383](https://github.com/risu729/infra/pull/383) retained IAM Credentials and disabled IAM first. [PR 384](https://github.com/risu729/infra/pull/384) removed the remaining IAM Credentials API separately. Cascade remained disabled. The final plan was empty and the enabled API inventory returned to the baseline.
+
+[Limiting the cost of Google Maps MCP](../tools/google-maps-mcp.md)
