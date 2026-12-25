@@ -77,6 +77,24 @@ Aggregate request deltas confirmed two successful portal calls, one per upstream
 
 **Duet Scheduled.** A connector marked as needing reconnection had only the core selected. Reconnecting and verifying the additional suite selection made both its regular inspection tool and resource files visible. A strict native skill search was still unsuccessful. The test restored and independently rechecked the original selection.
 
+## Operating a portal
+
+Observed in November and December 2026.
+
+**A lost upstream sign-in.** The portal lost its sign-in to one upstream several times without a known cause. Neither a sign-in per user nor one shared administrator credential prevents this. `portal_list_servers` still showed the server as enabled. The tools were missing or answered "requires re-authentication". The same message also appeared for a single call that the grant probably did not cover, while other calls kept working. Try a simple read and check the server status before signing in again. A new sign-in replaces the grant, and with a shared credential it does so for every client.
+
+**Dynamic client registration.** A portal prefers CIMD [when the upstream offers it](https://developers.cloudflare.com/changelog/post/2026-12-15-mcp-portals-cimd/). On December 24, Cloudflare Access as the authorization server advertised a registration endpoint and no CIMD. Keep DCR enabled for servers behind Access until that changes.
+
+**Changing the URL of a server.** Provider 5.30.0 replaces the server, which would drop its OAuth setup. Register a second server and switch over instead.
+
+**A new hostname.** A new portal answered with error 1014 for about a minute and then normally.
+
+**New tools.** Several clients kept an old tool list. In three cases, the tools appeared after reconnecting or in a new session. ChatGPT needed **Refresh tools**. In the one case where it was tried, turning the server off and on in the old session did not help.
+
+**Many tools.** On November 28 an automation started by a webhook reported exactly 150 tools where another client listed more, and a tool that it needed was missing. This looks like a limit of 150 in that client, but no document confirms it. On December 8 an interactive session of the same product listed more than 150. Count the tools before adding a server, and test the entry point that will use them.
+
+**Tools for apps only.** A tool with `_meta.ui.visibility` set to `["app"]` counts in the portal's list, but clients do not offer it to the model. On December 8 this explained why a client listed one tool fewer than the portal.
+
 ## Historical comparison
 
 Track the user identity, Access sign-in session, authorization of each client connection and reuse of an upstream OAuth grant separately. An existing Access session can simplify sign-in while a new client still needs consent. A management API setting cannot demonstrate that a token refreshed or that two clients reused the same upstream grant. Check both connections and observe the upstream operation independently.
