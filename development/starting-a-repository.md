@@ -20,6 +20,8 @@ For a public repository, apply the [licensing policy](licensing.md) when choosin
 
 If the project includes an MCP server or client, follow the [supported MCP version](mcp-version.md).
 
+If the project includes a Cloudflare Worker, keep [Workers Logs](worker-logs.md) on.
+
 ## Check commit identity before pushing
 
 For commits made locally on the owner's behalf, use the owner's GitHub login and the exact [GitHub-provided noreply address](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address). Set `user.name` and `user.email` with `git config --local` in each clone. A hosted environment can reset global defaults. Keep a repository's designated bot identity for bot-authored records.
