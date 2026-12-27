@@ -2,6 +2,8 @@
 
 December 18, 2026 JST. Source review and design for a future repository. No personal account was connected, no message was inspected and no receipt behavior was tested live. Recheck platform rules and current client versions before enrollment.
 
+The [design below](#replaced-design-never-implemented) is replaced. The owner chose Matrix bridges on December 26, 2026, starting with Slack. The current studies of [LINE](https://github.com/risu729/nebus/blob/main/docs/matrix-line.md) and of the [bridges](https://github.com/risu729/nebus/blob/main/docs/matrix-bridges.md) are in nebus.
+
 ## What counts as reading?
 
 A receiver can acknowledge transport delivery, ingest an event about another participant reading, or send a new read receipt. Only the last operation changes the sender's read indication on our behalf. Check each code path, including sending a message after reading. A local index can search what it already holds even if the upstream server cannot return older end-to-end encrypted history.
@@ -29,7 +31,7 @@ At that revision the [MCP definitions](https://github.com/ryantsai/LineBridge/bl
 
 An unchanged Node daemon needs a runtime and storage with the semantics it uses. Workers documents `node:sqlite` and `node:child_process` as [non-functional stubs](https://developers.cloudflare.com/workers/runtime-apis/nodejs/#non-functional-stub-modules). A successful import can therefore hide a runtime failure. The [writable temporary filesystem](https://developers.cloudflare.com/workers/runtime-apis/nodejs/fs/) lasts for one request. A [Container disk](https://developers.cloudflare.com/containers/faq/#is-disk-persistent-what-happens-to-my-disk-when-my-container-sleeps) is ephemeral by default. A snapshot restores one point in time and omits later acknowledgements. Verify recovery of the session, archive and pending outbox before moving the receiver. An object store mounted through FUSE would need separate proof of SQLite locking and durability.
 
-## Selected design, still unimplemented
+## Replaced design, never implemented
 
 The initial room-grant proposal gave way to one persistent LINEJS receiver with account-level access and a separate archive. Keep one live session owner on a persistent host. The [listener](https://github.com/evex-dev/linejs/blob/cli-v0.1.6/packages/linejs/base/polling/mod.ts#L197-L219) uses a long-lived HTTP/2 connection. Test reconnect and missed events separately. Do not assume replay of every event during downtime.
 
