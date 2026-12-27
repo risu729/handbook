@@ -18,7 +18,7 @@ A research topic can stay in the handbook until development starts. If the new r
 
 For a public repository, apply the [licensing policy](licensing.md) when choosing dependencies and adding the first source files. Include the applicable license text and explain any exceptions.
 
-If the project includes an MCP server or client, follow the [supported MCP version](mcp-version.md).
+If the project includes an MCP server or client, follow the [supported MCP version](mcp-version.md) and the [rule for tool names](mcp-tool-names.md).
 
 If the project includes a Cloudflare Worker, keep [Workers Logs](worker-logs.md) on.
 

@@ -9,6 +9,7 @@
 - [Choosing a programming language](programming-languages.md)
 - [Choosing a framework](frameworks.md)
 - [Supported MCP version](mcp-version.md)
+- [Naming MCP tools](mcp-tool-names.md)
 - [Licensing public repositories](licensing.md)
 - [Repository links](links.md)
 - [Checking every case](verification.md)

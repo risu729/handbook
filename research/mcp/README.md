@@ -14,6 +14,7 @@ What happens between a server advertising a feature and a user completing an ope
 | Did the original call resume after consent? | [Form and URL elicitation](elicitation.md) |
 | Which Google Drive calls fail without form support? | [Google Drive MCP approval forms](google-workspace.md) |
 | How can a client get other GitHub tools than the default ones? | [Choosing tools of the GitHub MCP server](github-server.md) |
+| Why does a client disable tools with valid names? | [Naming MCP tools](../../development/mcp-tool-names.md) |
 | Can an embedded app make a return call? | [Apps and interactive controls](apps.md) |
 | Did a file arrive, or only a reference? | [Files, downloads and filesystem operations](files.md) |
 | Does a background task return its result in the poll? | [Tasks by version and Server Cards](tasks.md) |
