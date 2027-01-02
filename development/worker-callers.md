@@ -2,7 +2,7 @@
 
 A [service binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/) and its [`props`](https://developers.cloudflare.com/workers/runtime-apis/context/#props) do not prove who is calling. The calling Worker declares both in its own configuration, and the receiver does not confirm them. [A check](#can-props-identify-the-caller) showed this for `props`, although Cloudflare's documentation says otherwise. A header that the caller sets proves nothing either. "Reachable only through a service binding" says how a call arrives, not who sent it.
 
-**A Worker that should answer only certain Workers checks the caller's [OIDC token](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-tokens/).** The owner decided this on 2026-12-25 at 10:13 UTC. Cloudflare signs the token, and its [`sub`](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-identity/) names the Worker that asked for it.
+**A Worker that should answer only certain Workers checks the caller's [OIDC token](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-tokens/).** The owner decided this on 2026-12-25 at 10:13 UTC. Cloudflare signs the token, and its [`sub`](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-identity/) names the Worker that asked for it. [Some entrypoints need no check](#when-the-check-can-be-left-out).
 
 1. **Caller:** add an `oidc_tokens` binding whose audience names the receiver and the permission, such as `example-vault/read-v1`. Send a new token with each call and never log it.
 2. **Receiver:** verify the signature with the account's published keys, and the issuer, algorithm, exact audience and expiry. Require `execution` to be `deployed`. Compare the whole `sub` with `worker:<ID>` of each allowed Worker, because a preview has the same beginning. Refuse the call if anything fails, also when the keys cannot be read.
@@ -13,11 +13,23 @@ A [service binding](https://developers.cloudflare.com/workers/runtime-apis/bindi
 
 Worker IDs are not secret, but a Worker that is deleted and created again [gets a new one](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-identity/#find-your-account-id-and-worker-id). Let a release read the IDs of its own repository's Workers from Cloudflare. The ID of another repository's Worker is an [Actions variable declared in `infra`](worker-settings.md).
 
-**No check is needed** if the Worker authenticates each request itself, for example with an Access token or a signed webhook, or if any Worker in the account may call it.
-
 **Rolling it out:** first let the caller send the token while the receiver ignores it, then let the receiver require it. If one release deploys both Workers, use two releases.
 
 **What this does not cover:** a credential that can deploy an allowed caller, and data in D1 or R2, which other Workers can bind directly.
+
+## When the check can be left out
+
+No check is needed if the Worker authenticates each request itself, for example with an Access token or a signed webhook, or if any Worker in the account may call it.
+
+The owner can also allow an entrypoint meant for certain Workers to go without the check. All of these must hold:
+
+- **Nothing sensitive comes back.** No answer contains a secret or private data.
+- **A wrong caller can do little harm.** Assume that any Worker in the account sends whatever it likes, and name the worst result.
+- **The owner approved it for this entrypoint.** The repository's ADR records the approval, who can call the entrypoint now and what still limits a wrong call.
+
+Until then, keep the check. An approval covers only the entrypoints it names, not the Worker's other entrypoints or other Workers. Where an approval is recorded, do not add the check back because of this page.
+
+For example, Pateat's `FumiOffer` and `FumiLoginNotice` are meant for fumi and do not check the caller. They take in codes, sign-in links and sign-in notices, and give none of them back. Another Worker in the account could offer a false code or link to a login that is waiting for one, or close a sign-in notice. The owner allowed this on 2027-01-02 at 04:58 UTC, and [Pateat's ADR 0092](https://github.com/risu729/pateat/blob/main/docs/adr/0092-codes-and-links-sent-to-the-person.md#amendment-2027-01-02-fumis-simpler-offers-and-no-caller-token) records what still limits such a call.
 
 ## Can `props` identify the caller?
 
