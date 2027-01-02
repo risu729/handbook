@@ -10,6 +10,7 @@
 - [Choosing frameworks and libraries](frameworks.md)
 - [Supported MCP version](mcp-version.md)
 - [Naming MCP tools](mcp-tool-names.md)
+- [Limiting what MCP clients can do](mcp-permissions.md)
 - [Licensing public repositories](licensing.md)
 - [Repository links](links.md)
 - [Checking every case](verification.md)
