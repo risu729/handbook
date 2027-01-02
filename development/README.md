@@ -7,7 +7,7 @@
 - [Git ignores and temporary files](ignores.md)
 - [Language policy](language.md)
 - [Choosing a programming language](programming-languages.md)
-- [Choosing a framework](frameworks.md)
+- [Choosing frameworks and libraries](frameworks.md)
 - [Supported MCP version](mcp-version.md)
 - [Naming MCP tools](mcp-tool-names.md)
 - [Licensing public repositories](licensing.md)
